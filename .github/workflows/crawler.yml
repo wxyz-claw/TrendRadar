@@ -1,6 +1,16 @@
 name: Get Hot News
 
 on:
+  push:
+    branches:
+      - master
+    paths:
+      - ".github/workflows/crawler.yml"
+      - "config/**"
+      - "trendradar/**"
+      - "pyproject.toml"
+      - "uv.lock"
+
   schedule:
     # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
     # ⚠️ 试用版说明 / Trial Mode
