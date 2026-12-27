@@ -510,10 +510,10 @@ This update refactors the push message structure into five distinct core section
 
 **📖 Documentation Optimization**
 
-- Added [Report Configuration](#7-report-configuration) section: report-related parameter details
-- Added [Push Window Configuration](#8-push-window-configuration) section: push_window configuration tutorial
-- Added [Execution Frequency Configuration](#9-execution-frequency-configuration) section: Cron expression explanation and common examples
-- Added [Multi-Account Push Configuration](#10-multiple-account-push-configuration) section: multi-account push configuration details
+- Added [Report Configuration](#7-how-is-the-push-content-displayed) section: report-related parameter details
+- Added [Push Window Configuration](#8-when-will-i-receive-pushes) section: push_window configuration tutorial
+- Added [Execution Frequency Configuration](#9-how-often-does-it-run) section: Cron expression explanation and common examples
+- Added [Multi-Account Push Configuration](#10-push-to-multiple-groupsdevices) section: multi-account push configuration details
 - Optimized all configuration sections: Unified "Configuration Location" instructions
 - Simplified Quick Start configuration: Three core files at a glance
 - Optimized [Docker Deployment](#6-docker-deployment) section: Added image description, recommended git clone deployment, reorganized deployment methods
@@ -653,7 +653,7 @@ This update refactors the push message structure into five distinct core section
 
 - Fixed email sending SSL/TLS port configuration logic error
 - Optimized email service providers (QQ/163/126) to default use port 465 (SSL)
-- **Added Docker environment variable support**: Core config items (`enable_crawler`, `report_mode`, `push_window`, etc.) support override via environment variables, solving config file modification issues for NAS users (see [🐳 Docker Deployment](#-docker-deployment) chapter)
+- **Added Docker environment variable support**: Core config items (`enable_crawler`, `report_mode`, `push_window`, etc.) support override via environment variables, solving config file modification issues for NAS users (see [🐳 Docker Deployment](#6-docker-deployment) chapter)
 
 
 ### 2025/10/26 - mcp-v1.0.1
@@ -988,7 +988,7 @@ A web-based graphical configuration interface — no need to manually edit YAML 
 > - Want complete ranking trends → Use `current`
 > - Need daily summary reports → Use `daily`
 >
-> For detailed comparison and configuration, see [Configuration Guide - Push Mode Details](#3-push-mode-details)
+> For detailed comparison and configuration, see [Configuration Guide - Push Mode Details](#3-which-push-mode-should-i-choose)
 
 **Additional Features** (Optional):
 
@@ -998,7 +998,7 @@ A web-based graphical configuration interface — no need to manually edit YAML 
 | **Content Order Configuration** | Use `display.region_order` to adjust display order of all regions (hotlist, new items, RSS, standalone, AI analysis); use `display.regions` to toggle each region on/off (v5.2.0) | See config |
 | **Display Mode Switch** | `keyword`=group by keyword, `platform`=group by platform (v4.6.0 new) | keyword |
 
-> 💡 For detailed configuration, see [Configuration Guide - Report Configuration](#7-report-configuration) and [Configuration Guide - Scheduling System](#8-when-will-i-receive-pushes)
+> 💡 For detailed configuration, see [Configuration Guide - Report Configuration](#7-how-is-the-push-content-displayed) and [Configuration Guide - Scheduling System](#8-when-will-i-receive-pushes)
 
 ### **Precise Content Filtering**
 
@@ -1043,19 +1043,19 @@ Real-time tracking of news popularity changes helps you understand not just "wha
 - **Continuity Analysis**: Distinguishes between one-time hot topics and continuously developing news
 - **Cross-Platform Comparison**: Same news across different platforms, showing media attention differences
 
-> 💡 Push format reference: [Configuration Guide - Push Format Reference](#5-push-format-reference)
+> 💡 Push format reference: [Configuration Guide - Push Format Reference](#5-what-will-the-messages-look-like)
 
 ### **Personalized Trending Algorithm**
 
 No longer controlled by platform algorithms, TrendRadar reorganizes all trending searches
 
-> 💡 Weight adjustment guide: [Configuration Guide - Advanced Configuration](#4-advanced-configuration---hotspot-weight-adjustment)
+> 💡 Weight adjustment guide: [Configuration Guide - Advanced Configuration](#4-how-to-adjust-hotness-algorithm)
 
 ### **Multi-Channel Multi-Account Push**
 
 Supports **WeWork** (+ WeChat push solution), **Feishu**, **DingTalk**, **Telegram**, **Email**, **ntfy**, **Bark**, **Slack**, **Generic Webhook** (connect to Discord, IFTTT, or any platform) — messages delivered directly to phone and email.
 
-> 💡 For detailed configuration, see [Configuration Guide - Multi-Account Push Configuration](#10-multiple-account-push-configuration)
+> 💡 For detailed configuration, see [Configuration Guide - Multi-Account Push Configuration](#10-push-to-multiple-groupsdevices)
 
 ### **AI Multi-Language Translation** (v5.2.0 New)
 
@@ -1102,7 +1102,7 @@ Open the pushed HTML report in a browser to unlock an enhanced experience (email
 - **Local SQLite**: Traditional SQLite database, stable and efficient (Docker/local deployment)
 - **Auto Selection**: Auto-selects appropriate backend based on runtime environment
 
-> 💡 For storage configuration details, see [Configuration Details - Storage Configuration](#11-storage-configuration-v400-new)
+> 💡 For storage configuration details, see [Configuration Details - Storage Configuration](#11-where-is-the-data-saved)
 
 ### **Multi-Platform Deployment**
 - **GitHub Actions**: Cloud automated operations (7-day check-in cycle + remote cloud storage)
@@ -1131,7 +1131,7 @@ Provide complete trending display for specified platforms, unaffected by keyword
 - **AI Deep Analysis**: Independently enable AI trend analysis on full hotlists, without displaying in push
 - **Flexible Configuration**: Support configuring display platforms, RSS sources, max count
 
-> 💡 Detailed configuration tutorial: [Report Configuration - Independent Display](#7-report-configuration)
+> 💡 Detailed configuration tutorial: [Report Configuration - Independent Display](#7-how-is-the-push-content-displayed)
 
 ### **AI Smart Analysis (v3.0.0 New)**
 
@@ -1999,7 +1999,7 @@ Templates support two placeholders:
    |------|----------------------------|
    | `S3_REGION` | Region (default `auto`, some providers may require specification) |
 
-   > 💡 **More storage configuration options**: See [Storage Configuration Details](#11-storage-configuration-v400-new)
+   > 💡 **More storage configuration options**: See [Storage Configuration Details](#11-where-is-the-data-saved)
 
    <br>
 
@@ -3083,7 +3083,7 @@ display:
 
 | Config Item | Type | Default | Description |
 |------------|------|---------|-------------|
-| `mode` | string | `daily` | Push mode, options: `daily`/`incremental`/`current`, see [Push Mode Details](#3-push-mode-details) |
+| `mode` | string | `daily` | Push mode, options: `daily`/`incremental`/`current`, see [Push Mode Details](#3-which-push-mode-should-i-choose) |
 | `display_mode` | string | `keyword` | Display mode, options: `keyword`/`platform`, see below |
 | `rank_threshold` | int | `5` | Ranking highlight threshold, news with rank ≤ this value will be displayed in bold |
 | `sort_by_position_first` | bool | `false` | Sorting priority: `false`=sort by news count, `true`=sort by config position |
